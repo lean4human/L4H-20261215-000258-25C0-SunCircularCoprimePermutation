@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a8cbbd2ba72ad118bf8140fa399b8212e3200e94c07d1d5a03b6c842ae65f03e",
+      "source": {
+        "revision": "e6746f4257037654fc0473154e5cd9a30e80770b",
+        "path": "README.md",
+        "sha256": "7b193cb236aafff1a57c4c4dd57d026087cb05b79b893bef2f0c9cfc4da16443",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page twelve, Conjecture Three point Nine, dated September seven, 2013",
+        "prior_credit": "Zhi-Wei Sun gave constructions for odd sizes in part two of the remark. Trureturing formalized the full conjecture, using a construction for even sizes that adds twelve labels at each step."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ in which each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is coprime to both $n-1$ and $n+1$.",
+          "title": "Sun’s Conjecture 3.9 on circular permutations with coprime adjacent sums",
+          "value": "This asks whether every permitted size admits a single circular arrangement with prescribed endpoints that satisfies two simultaneous coprimality constraints on every edge."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题。对每个这样的 $n$，都存在 $0,1,\\ldots,n$ 的一个排列 $i_0,i_1,\\ldots,i_n$，满足 $i_0=0$、$i_n=n$，并且每个循环相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 都分别与 $n-1$ 和 $n+1$ 互素。",
+          "title": "孙智伟关于循环排列相邻和互素的猜想 3.9",
+          "value": "此题考察每个允许的规模能否安排出一个固定首尾的循环排列，使每条边的相邻和同时满足两项互素条件。"
+        }
+      }
+    }
+  }
 }
