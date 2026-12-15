@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 满足全部前提。n = 0 使 0 < n 的前提为假。题域无上界。",
+      "clause": "positive-size",
+      "conclusion": "result 对任意满足前提的 n 按奇偶性分支。奇数分支覆盖 1 以及所有较大奇数，偶数分支覆盖全部偶数 n ≥ 6。两支合起来穷尽题域。",
+      "definitions": "正整数与满足 0 < n 的自然数一一对应。n 是最大标签与末位置的下标，位置和标签都各有 n + 1 个。",
+      "dependencies": "使用自然数次序与奇偶划分。偶数证明依赖覆盖六个偶数剩余类的初值和步长为 12 的归纳。",
+      "hypotheses": "README 第 5 行的 every such n 承接第 13 行的正整数及排除值。论文原句以 For any positive integer n 开头。",
+      "nonvacuity": "n = 1 时排列 (0, 1) 给出两个和值 1。n = 6 时排列 (0, 3, 1, 5, 4, 2, 6) 给出和值 3、4、6、9、6、8、6，每个都与 5 和 7 互素。",
+      "quantifiers": "最外层对任意自然数 n 全称量化，再以 0 < n 为前提。存在排列的断言在 n 及全部前提之后，所以可以随 n 选择排列。",
+      "scope_and_credit": "逐字引文在冻结 README 第 13 行与 Target 第 4 行。正整数范围来自孙智伟的猜想。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L523-L535",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1、3、5 进入奇数分支，n = 6 是最小允许偶数。n = 2、4 在各自相应的排除前提处结束。",
+      "clause": "excluded-sizes",
+      "conclusion": "n = 2 时端点确定唯一排列 (0, 1, 2)，和值 1 + 2 = 3 与模数 3 的最大公因数为 3。n = 4 时在模数 3、5 下，4 的前项只能是 3，因为 1 + 4 = 5、2 + 4 = 6 都失败。于是内部前两项为 1、2，其和值 3 又违反模数 3 的条件。",
+      "definitions": "两个不等式比较自然数 n 的值，排除的 n 分别对应三个和五个标签。",
+      "dependencies": "偶数证明以 n 的正性、奇偶和两项排除推出 6 ≤ n，从而应用偶数初值与归纳步骤。",
+      "hypotheses": "连同 n 为正，允许的偶数恰为 n ≥ 6 的偶数。每个正奇数自动满足两项排除条件。",
+      "nonvacuity": "n = 3 取 (0, 1, 2, 3)，四个和值 1、3、5、3 都与 2、4 互素。",
+      "quantifiers": "n ≠ 2 与 n ≠ 4 都约束同一个外层全称变量，只有二者同时成立才须构造排列。",
+      "scope_and_credit": "逐字引文在冻结 README 第 13 行与 Target 第 4 行。两个排除值来自孙智伟的原句，偶数分支按这两个前提推导下界。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L306-L319",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin (n + 1) 包含值为 n 的最后元素。n = 1 时两个位置及两个标签均保留。",
+      "clause": "permutation",
+      "conclusion": "上游按位置取列表元素得到 value。无重复给出单射，列表排列保留全范围的成员关系给出满射，Equiv.ofBijective 把这个取值函数转为目标所需的等价。",
+      "definitions": "Fin (n + 1) 的元素按自然数值恰为 0 至 n。e 把位置映到标签。等价提供双射，因此每个位置有唯一标签，每个标签在唯一位置出现。反之，任意列出每个标签恰好一次的序列都给出该等价。",
+      "dependencies": "使用 Fin、Equiv、List.range、等长和无重复性质，以及自然数值转成带界 Fin 的构造。",
+      "hypotheses": "上游先构造 List.range (n + 1) 的一个列表排列。列表有 n + 1 项，每项属于所需范围，且每个值出现一次。",
+      "nonvacuity": "在 n = 1，列表 (0, 1) 对应 Fin 2 上的恒等等价，且满足端点和两个模数的要求。",
+      "quantifiers": "对每个允许的 n，只需存在一个等价 e。后续端点约束和所有边上的两条约束都检验同一个 e。",
+      "scope_and_credit": "逐字引文在冻结 README 第 5 行与 Target 第 5 行。孙智伟规定标签范围，Trureturing 以列表双射实现排列。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L472-L499",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时首项与末项占满整个排列。偶数校正方向后的端点仍是 0 和 n。",
+      "clause": "fixed-endpoints",
+      "conclusion": "上游用首项和末项的列表取值证明 e 0 = 0 及 e (Fin.last n) = Fin.last n，因此首尾都固定，且收尾边的和确定为 n。",
+      "definitions": "Fin 中的 0 表示第一个位置或标签。Fin.last n 的自然数值为 n。由于 n > 0，这两个位置彼此不同。",
+      "dependencies": "使用 Fin.ext 和 head?、getLast? 与索引取值的对应。偶数方向校正使用标签在 0 至 n 的范围。",
+      "hypotheses": "列表构造提供首项为 0、末项为 n 的证明。偶数路径若反转并取标签补数 x ↦ n − x，原末项 n 映为新首项 0，原首项 0 映为新末项 n。",
+      "nonvacuity": "n = 8 时可取 (0, 5, 3, 7, 1, 4, 6, 2, 8)。它的端点为 0、8，和值只取 5、8、10，三者都与 7、9 互素。",
+      "quantifiers": "首末约束是对同一个存在见证 e 的两个等式，并与全称的边约束相合取。",
+      "scope_and_credit": "逐字引文在冻结 README 第 5 行与 Target 第 5 行。首末条件来自孙智伟。Trureturing 在转换列表表示时保留这两个条件。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L229-L249 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L499-L509",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 i = 0 处取 0 到 1 的位置边，在 i = n − 1 处取倒数第二位置到末位置，在 i = n 处回到首位置。n = 1 时普通边和收尾边的和值相同，仍各有一个起始位置。",
+      "clause": "cyclic-adjacency",
+      "conclusion": "当 i < n 时，目标中的边和为 iᵢ + iᵢ₊₁，对应链在原列表部分的第 i 个连续对。当 i = n 时，旋转回到 0，对应附加的那个连续对。两个分支恰好实现原文列出的 n + 1 个相邻和。",
+      "definitions": "finRotate (n + 1) 在 i 的值小于 n 时把它送到 i + 1，末位置则送回 0。边和是两个相邻位置的标签转成自然数以后相加。",
+      "dependencies": "使用 finRotate_last、coe_finRotate_of_ne_last、列表 IsChain 和有限位置的自然数取值。",
+      "hypotheses": "列表见证按原顺序排列，且在末尾另接首标签 0 得到用于检验边的链。原列表的前 n 个连续对给出普通相邻边。",
+      "nonvacuity": "n = 3 的见证 (0, 1, 2, 3) 依次检验 0 + 1、1 + 2、2 + 3、3 + 0。",
+      "quantifiers": "存在见证 e 选定后，对每个 i ∈ Fin (n + 1) 检验其后继边，共检验 n + 1 个起始位置。",
+      "scope_and_credit": "逐字引文在冻结 README 第 5 行与 Target 第 6 至 7 行。论文明确列出所有循环边。上游按位置是否为最后一项实现同一枚举。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L509-L520",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n = 1，收尾边是 1 到 0，与普通边 0 到 1 的和值相同。模数 0 由自然数最大公因数定义覆盖。",
+      "clause": "closing-edge",
+      "conclusion": "gcd(n, n − 1) 与 gcd(n, n + 1) 都等于 1，因为 n 与每个模数之差的绝对值都是 1。n = 1 时直接有 gcd(1, 0) = gcd(1, 2) = 1。上游转换在末索引处分支并读取附加边的两个条件。",
+      "definitions": "在该取值处，finRotate 把位置 n 送到 0。端点等式使和值成为 e(n) + e(0) = n + 0。",
+      "dependencies": "使用 finRotate_last、两个端点等式、列表追加的连接边及连续整数的互素性。",
+      "hypotheses": "使用 n > 0 与固定端点。列表中在原末项 n 后附加 0，构造出这一边。",
+      "nonvacuity": "n = 6 的任一端点见证的收尾和为 6，满足 gcd(6, 5) = gcd(6, 7) = 1。",
+      "quantifiers": "全称变量 i 可以取 Fin.last n，这一取值检验末位到首位的那条边。",
+      "scope_and_credit": "逐字引文 i_n+i_0 位于冻结 README 第 5 行的公式内。旋转片段位于 Target 第 7 至 8 行，两处用于同一收尾边的两项检验。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L388-L397 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L509-L515",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时两个循环和值均为 1，仍须检验模数 0 与 2。偶数初值到 n = 16，第一个由拼接得到的规模是 18，且复用 n = 6 的路径。",
+      "clause": "simultaneous-coprimality",
+      "conclusion": "奇数情形写 n = 2k + 1。第一条路径在 0 与 n 之间依次放入 (n − 2 − 2j, 2 + 2j)，第二条放入 (1 + 2j, n − 1 − 2j)，其中 0 ≤ j < k。每一条路径的这些对恰好列出所有内部奇偶标签。第一条的非收尾和值属于 {n − 2, n, 2n − 1}。n − 2 和 2n − 1 对模数 n − 1 分别同余于 −1 和 1，对模数 n + 1 都同余于 −3，故 3 不整除 n + 1 时可用。第二条的和值属于 {1, n, n + 2}，其中 n + 2 对两个模数分别同余于 3 和 1，故 3 不整除 n − 1 时可用。n − 1 与 n + 1 相差 2，不能同时被 3 整除。上游在 3 整除 n + 1 时取第二条，其余取第一条，并单列 n = 1。\n\n偶数初值 6、8、10、12、14、16 覆盖模 12 的全部偶数剩余类。从 n 到 N = n + 12 时，把旧路径各标签加 6，使其恰用 6 至 N − 6。前缀 (0, N − 2, 5, N − 5, 2, N − 4, 4, N − 1, 1, N − 3) 与后缀 (3, N) 恰用剩余标签并保留所需端点。旧边的和增加 12，故相对 N 的偏移不变。前缀内偏移为 −2、3、0、−3、−2、0、3、0、−2，新连接和后缀边的偏移依次为 3、−3、3。归纳由此保持偏移属于 {−3, −2, 0, 3}，并在 3 整除 n 时允许 +2。模数 n ± 1 均为奇数，所以偏移 −3、0、3 对应与模数差绝对值 1、2 或 4，均可得到最大公因数 1。偏移 −2 与 n − 1 相差 1，与 n + 1 相差 3，故在 n ≠ 2 模 3 时可用。偏移 +2 与 n + 1 相差 1，与 n − 1 相差 3，故在 n ≠ 1 模 3 时可用。n ≡ 2 模 3 时原路径没有 +2，反转路径并取补数使 s 变为 2n − s，把 −2 改成此时允许的 +2，其余偏移仍可用。两种奇偶路径的收尾和都是 n，满足两条最大公因数等式。",
+      "definitions": "对非负整数，互素即最大公因数为 1。两条等式的参数依次为 s 与 n − 1、s 与 n + 1。n ≥ 1 保证自然数减法 n − 1 与普通非负整数减法一致。两个 Fin 标签先各自转成自然数再求和。",
+      "dependencies": "上游以最大公因数对加减模数的不变性作化简，用模 2、模 3 算术检验允许的边和，并以接回 0 的列表链给出全循环条件。 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L63-L196 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L229-L319 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L321-L470",
+      "hypotheses": "奇数 n ≥ 3 使用 Sun 的两类交替路径。偶数 n ≥ 6 的初值和拼接保持规定的相邻和偏移量，然后依据 n 除以 3 的余数选方向。所有路径固定首末并检查收尾边。",
+      "nonvacuity": "n = 3 的排列 (0, 1, 2, 3) 同时满足两条等式。n = 8 的反向取补见证 (0, 5, 3, 7, 1, 4, 6, 2, 8) 也同时满足两条等式。",
+      "quantifiers": "对每条边，以同一排列和同一位置算出同一个自然数 s，再同时要求两个最大公因数等于 1。",
+      "scope_and_credit": "逐字引文在冻结 README 第 5 行与 Target 第 7 至 8 行。孙智伟提出 n ± 1 的猜想并给出奇数构造。固定 Trureturing 证明形式化奇数构造，并用偶数拼接和方向校正覆盖余下规模。论文的 Remark 3.9(i) 另问 2n ± 1。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Blueprint/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.scribe.cs#L18-L50",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d789e014cd9ea2985846e8ab19c166275bbec1158d0bc8a2ab500785b2015fbf",
+  "repository": "lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation",
+  "reviewer_operation": "site-review-7PEjhgnfJwWyeeOVsIr8_7gbdw4ScVigTQ_jPTqB0mk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-000258-25C0-SunCircularCoprimePermutation 对应管理登记 6b2083b22b3d673d088925c0。管理详情与审核回执均为 HTTP 200，审核回执正文与独立冻结上下文相等，状态为 awaiting_review。管理登记的 revision 与 publishedRevision 均为 1，题号和仓库地址相符。冻结源提交为 e6746f4257037654fc0473154e5cd9a30e80770b。README 第 1、5、9、13 行的标题、题面、出处和假设与登记字段逐字相符。登记 leanStatement 解码后与 Target.lean 逐字节相等，含末尾换行。重算 Target 的 SHA-256 为 a8cbbd2ba72ad118bf8140fa399b8212e3200e94c07d1d5a03b6c842ae65f03e，与冻结摘要相符。 https://github.com/lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation/blob/e6746f4257037654fc0473154e5cd9a30e80770b/README.md#L1-L13 https://github.com/lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation/blob/e6746f4257037654fc0473154e5cd9a30e80770b/lean/targets/proposition/Target.lean\n\n固定 PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 相符。直接从 PDF 核对印刷页与 PDF 页均为 12。首页署名 Zhi-Wei Sun，版本为 1309.1679v9，标注 2020 年 3 月 2 日。Conjecture 3.9 原句标注 2013 年 9 月 7 日，外层是任意正整数 n 且 n ≠ 2、4，内层存在排列，要求首末分别为 0、n，并明列 n + 1 项相邻和至 iₙ + i₀。冻结题面用证明或否证的措辞提出这个命题，Target 表示该命题本身。Remark 3.9(i) 提出模数 2n ± 1 的另一变体，Remark 3.9(ii) 给出原题的奇数构造。登记的原作者、原题日期、文献版本和补充出处分别相符。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12\n\n重算 dossier、Lean、Blueprint 和 Library 四份固定上游文件的 SHA-256 与 Git blob 标识，均与 identity.json 对应条目一致，提交为 dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8。登记 prior-solution 指向该提交第 523 行的 result。其显式参数是任意自然数及同样三个前提，存在见证的正文与 Target 逐字相同。Dossier 与 Library 都区分 Conjecture 3.9、Remark 3.9(ii) 的奇数构造和 Remark 3.9(i) 的不同模数。Blueprint 同样把两种奇数路径归功于孙智伟，并将偶数拼接、方向校正和完整的形式证明归于 Trureturing。归功陈述以固定源码和出处为限，发表优先权的证据范围是 dossier 所述的有界文献筛查。 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Problems/sun-2013-circular-coprime-permutation.md https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Library/PermutationPatterns/sun2013additive.md https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Blueprint/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.scribe.cs#L18-L50 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L523-L535\n\n实施件 Solution.lean 的 SHA-256 为 dd10dea0b2071d5f157423f6c338ce3f9344301464916aa5d6c5dd6f091fa110。其 trureturing-ref 固定到同一上游提交，导入 Target 和相应模块，wishpool_solution 引入 n 及三个前提后直接应用 result。源码和数学论证采用静态核对，并独立算验六个偶数初值各自及其首次拼接的标签覆盖、允许偏移、方向校正与循环互素性。无界覆盖来自步长为 12 的归纳和两类奇数构造。上游 result 在两个奇偶分支后把追加首项的列表链转成目标的 Fin 见证。 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L63-L196 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L440-L535\n\n实际接受的格式以所给冻结回执 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 核对。响应和后续读取均为 HTTP 200，后续状态为 submitted，修订由 1 变为 2，并保留原 sourceRevision 和 targetDigest。披露记录的 outcome 为 accepted。样例请求剔除 agentDisclosure 后，按键排序并紧凑序列化所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露记录的 requestDigest 相符。响应正文按同样方法重算后也与 responseDigest 相符。证据采用该已接受请求的五个内容字段及同型的 review_scope、双语纯文本 reading、逐字条款和审计条款，使用 supported 和 matches。",
+  "source_digest": "7b193cb236aafff1a57c4c4dd57d026087cb05b79b893bef2f0c9cfc4da16443",
+  "target_id": "proposition"
+}
