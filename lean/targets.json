@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a8cbbd2ba72ad118bf8140fa399b8212e3200e94c07d1d5a03b6c842ae65f03e",
-      "source": {
-        "revision": "e6746f4257037654fc0473154e5cd9a30e80770b",
-        "path": "README.md",
-        "sha256": "7b193cb236aafff1a57c4c4dd57d026087cb05b79b893bef2f0c9cfc4da16443",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Page twelve, Conjecture Three point Nine, dated September seven, 2013",
-        "prior_credit": "Zhi-Wei Sun gave constructions for odd sizes in part two of the remark. Trureturing formalized the full conjecture, using a construction for even sizes that adds twelve labels at each step."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every such $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ in which each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is coprime to both $n-1$ and $n+1$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于循环排列相邻和互素的猜想 3.9",
           "value": "此题考察每个允许的规模能否安排出一个固定首尾的循环排列，使每条边的相邻和同时满足两项互素条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小规模 n = 1 有两个循环位置，模数为 0、2，两边的和均为 1。n = 2 和 4 排除，n = 6 是首个允许的偶数。任何允许的 n 都检验从最后位置回到第一个位置的边。",
+        "correspondence": {
+          "conclusion": "存在一个排列，同时固定首末，并使同一个排列的每条循环边的和值与两个指定模数分别互素。",
+          "correspondence": "冻结 README 第 5、13 行给出题面和假设。Target 第 4 行给出外层全称与三个前提，第 5 行给出存在双射及端点，第 6 至 8 行对每个循环位置检验两项互素条件。固定上游 result 采用同样的四个输入，见证部分与 Target 逐字相同。 https://github.com/lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation/blob/e6746f4257037654fc0473154e5cd9a30e80770b/README.md#L3-L13 https://github.com/lean4human/L4H-20261215-000258-25C0-SunCircularCoprimePermutation/blob/e6746f4257037654fc0473154e5cd9a30e80770b/lean/targets/proposition/Target.lean#L3-L8 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L523-L535",
+          "definitions": "Fin (n + 1) 以 0 到 n 为自然数值，等价给出每个位置所取的唯一标签。Fin.last n 的值是 n。finRotate 给出循环后继，标签转为自然数以后相加，每个互素条件用 Nat.gcd 等于 1 表示。",
+          "hypotheses": "任意 n ∈ ℕ，依次假设 0 < n、n ≠ 2、n ≠ 4。允许所有正奇数及所有至少为 6 的偶数。",
+          "reviewer": "site-review-7PEjhgnfJwWyeeOVsIr8_7gbdw4ScVigTQ_jPTqB0mk",
+          "scope": "审核覆盖修订 1 的冻结题面、登记归功和固定实施接口。原题使用 n ± 1。Remark 3.9(ii) 解释奇数情形，Remark 3.9(i) 另问模数 2n ± 1。固定 dossier、Blueprint 与 Library 都定位相同原题。 https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Problems/sun-2013-circular-coprime-permutation.md https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Blueprint/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.scribe.cs https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Library/PermutationPatterns/sun2013additive.md",
+          "source_statement": "孙智伟在《Some new problems in additive combinatorics》的 arXiv:1309.1679v9 第 12 页提出 Conjecture 3.9，原题标注 2013 年 9 月 7 日，第九版标注 2020 年 3 月 2 日。该题对每个允许的正整数 n 要求一个首项为 0、末项为 n 的排列，使全部 n + 1 个循环相邻和都与 n − 1 和 n + 1 互素。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib，使用自然数最大公因数、有限类型的等价与循环旋转。固定实施件导入 Target 和 Trureturing 的证明模块。证明以奇偶构造给出追加首项的列表链，再将列表的取值双射转为有限类型等价。 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L9-L17 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L472-L535",
+        "domains": "n 遍历除 2、4 以外的正整数。位置和标签各遍历 0 至 n。所有标签和、模数、最大公因数均在自然数中解释。",
+        "evidence": {
+          "audit_sha256": "4c5f17d7dffd89d09496d468a9157aad61713cf71fa3661f49aa53ee2a3890f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d789e014cd9ea2985846e8ab19c166275bbec1158d0bc8a2ab500785b2015fbf"
+        },
+        "nonvacuity": "排列 (0, 1) 见证 n = 1，排列 (0, 3, 1, 5, 4, 2, 6) 见证 n = 6。两个例子分别实现奇数与偶数分支。",
+        "preparer": "site-publication-e6746f4257037654fc0473154e5cd9a30e80770b",
+        "reviewer": "site-review-7PEjhgnfJwWyeeOVsIr8_7gbdw4ScVigTQ_jPTqB0mk",
+        "source_sha256": "7b193cb236aafff1a57c4c4dd57d026087cb05b79b893bef2f0c9cfc4da16443",
+        "target_digest": "a8cbbd2ba72ad118bf8140fa399b8212e3200e94c07d1d5a03b6c842ae65f03e"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page twelve, Conjecture Three point Nine, dated September seven, 2013",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun gave constructions for odd sizes in part two of the remark. Trureturing formalized the full conjecture, using a construction for even sizes that adds twelve labels at each step.",
+        "revision": "e6746f4257037654fc0473154e5cd9a30e80770b",
+        "sha256": "7b193cb236aafff1a57c4c4dd57d026087cb05b79b893bef2f0c9cfc4da16443"
+      },
+      "state": "ready",
+      "target_digest": "a8cbbd2ba72ad118bf8140fa399b8212e3200e94c07d1d5a03b6c842ae65f03e"
     }
   }
 }
